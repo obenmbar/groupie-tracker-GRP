@@ -44,6 +44,19 @@ type ErrorPage struct {
 	Message string
 }
 
+var MaxArtistID int
+
+func init() {
+	if err := FetchJson(url, &Artists); err != nil {
+		panic("failed to load artist list for MaxArtistID")
+	}
+	for _, a := range Artists {
+		if a.ID > MaxArtistID {
+			MaxArtistID = a.ID
+		}
+	}
+}
+
 func FetchJson(url string, target any) error {
 	resp, err := http.Get(url)
 	if err != nil {
