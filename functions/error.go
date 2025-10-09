@@ -26,9 +26,10 @@ func RenderError(w http.ResponseWriter, message string, code int) {
 		return
 	}
 
-	_, err = buf.WriteTo(w)
-	if err != nil {
-		http.Error(w, "Template write error", http.StatusInternalServerError)
-		return
-	}
+	if _, err := buf.WriteTo(w); err != nil {
+        if !errors.Is(err, syscall.EPIPE) {
+            fmt.Println("Failed to write buffer:", err)
+        }
+        return
+    }
 }
