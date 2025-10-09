@@ -31,22 +31,22 @@ func Home(w http.ResponseWriter, r *http.Request) {
 
 	var buf bytes.Buffer
 
-	err2 := FetchJson(url, &Artists)
-	if err2 != nil {
+	err = FetchJson(url, &Artists)
+	if err != nil {
 		RenderError(w, "Please try later", http.StatusInternalServerError)
-		fmt.Println(err2)
+		fmt.Println(err)
 		return
 	}
 
-	err3 := tmpl.Execute(&buf, &Artists)
-	if err3 != nil {
+	err = tmpl.Execute(&buf, &Artists)
+	if err != nil {
 		RenderError(w, "Please try later", http.StatusInternalServerError)
-		fmt.Println("Failed to execute index template", err3)
+		fmt.Println("Failed to execute index template", err)
 		return
 	}
 
-	if _, err4 := buf.WriteTo(w); err4 != nil {
-		if !errors.Is(err4, syscall.EPIPE) {
+	if _, err := buf.WriteTo(w); err != nil {
+		if !errors.Is(err, syscall.EPIPE) {
 			fmt.Println("Failed to write buffer:", err)
 		}
 		return
