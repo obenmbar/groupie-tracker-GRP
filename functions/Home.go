@@ -9,6 +9,8 @@ import (
 	"syscall"
 )
 
+var Artists []Artist
+
 func Home(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
 		RenderError(w, "Page not found", http.StatusNotFound)
@@ -27,17 +29,16 @@ func Home(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	var artists []Artist
 	var buf bytes.Buffer
 
-	err2 := FetchJson(url, &artists)
+	err2 := FetchJson(url, &Artists)
 	if err2 != nil {
 		RenderError(w, "Please try later", http.StatusInternalServerError)
 		fmt.Println(err2)
 		return
 	}
 
-	err3 := tmpl.Execute(&buf, &artists)
+	err3 := tmpl.Execute(&buf, &Artists)
 	if err3 != nil {
 		RenderError(w, "Please try later", http.StatusInternalServerError)
 		fmt.Println("Failed to execute index template", err3)
