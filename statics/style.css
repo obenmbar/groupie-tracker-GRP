@@ -28,10 +28,10 @@ header h1 {
 
 .grid-container {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(clamp(10rem, 20vw, 15rem), 1fr));
-    gap: clamp(1rem, 2vw, 2rem);
+    grid-template-columns: repeat(auto-fill, minmax(clamp(8rem, 18vw, 13rem), 1fr));
+    gap: clamp(0.5rem, 1.5vw, 1rem);
     padding: clamp(1rem, 2vw, 2rem);
-    max-width: clamp(60rem, 90vw, 120rem);
+    max-width: min(100%, 100rem);
     margin: auto;
 }
 
