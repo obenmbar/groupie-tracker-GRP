@@ -11,6 +11,8 @@ import (
 
 var Artists []Artist
 
+// Home handles the main page request and displays the list of all artists.
+// It validates the request, fetches artist data from the API, and renders the index template.
 func Home(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
 		RenderError(w, "Page not found", http.StatusNotFound)

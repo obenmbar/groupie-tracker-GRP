@@ -46,6 +46,8 @@ type ErrorPage struct {
 
 var MaxArtistID int
 
+// init initializes the MaxArtistID by fetching all artists from the API.
+// It ensures the application knows the maximum valid artist ID at startup.
 func init() {
 	if err := FetchJson(url, &Artists); err != nil {
 		panic("failed to load artist list for MaxArtistID")
@@ -57,6 +59,8 @@ func init() {
 	}
 }
 
+// FetchJson sends an HTTP GET request to the given URL and decodes the JSON response.
+// It returns an error if the request or decoding process fails.
 func FetchJson(url string, target any) error {
 	resp, err := http.Get(url)
 	if err != nil {
@@ -73,6 +77,8 @@ func FetchJson(url string, target any) error {
 	return nil
 }
 
+// GetDetails retrieves all related information for a specific artist.
+// It fetches artist data, locations, concert dates, and relations, then combines them.
 func GetDetails(url string) (All, error) {
 	var artist Artist
 	err := FetchJson(url, &artist)

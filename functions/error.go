@@ -9,6 +9,8 @@ import (
 	"syscall"
 )
 
+// RenderError renders an error page with the specified message and HTTP status code.
+// It parses the error template, injects the data, and writes the rendered result to the response writer.
 func RenderError(w http.ResponseWriter, message string, code int) {
 	w.WriteHeader(code)
 
