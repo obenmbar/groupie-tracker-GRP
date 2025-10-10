@@ -2,8 +2,11 @@ package functions
 
 import (
 	"bytes"
+	"errors"
+	"fmt"
 	"html/template"
 	"net/http"
+	"syscall"
 )
 
 func RenderError(w http.ResponseWriter, message string, code int) {
@@ -27,9 +30,9 @@ func RenderError(w http.ResponseWriter, message string, code int) {
 	}
 
 	if _, err := buf.WriteTo(w); err != nil {
-        if !errors.Is(err, syscall.EPIPE) {
-            fmt.Println("Failed to write buffer:", err)
-        }
-        return
-    }
+		if !errors.Is(err, syscall.EPIPE) {
+			fmt.Println("Failed to write buffer:", err)
+		}
+		return
+	}
 }
