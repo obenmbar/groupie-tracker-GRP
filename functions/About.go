@@ -18,7 +18,8 @@ func About(w http.ResponseWriter, r *http.Request) {
 	}
 
 	id, err := strconv.Atoi(ID)
-	if err != nil || id < 1 || id > 52 {
+	if err != nil || id < 1 || id > MaxArtistID {
+
 		RenderError(w, "Page not found", http.StatusNotFound)
 		return
 	}
