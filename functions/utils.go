@@ -44,21 +44,6 @@ type ErrorPage struct {
 	Message string
 }
 
-var MaxArtistID int
-
-// init initializes the MaxArtistID by fetching all artists from the API.
-// It ensures the application knows the maximum valid artist ID at startup.
-func init() {
-	if err := FetchJson(url, &Artists); err != nil {
-		panic("failed to load artist list for MaxArtistID")
-	}
-	for _, a := range Artists {
-		if a.ID > MaxArtistID {
-			MaxArtistID = a.ID
-		}
-	}
-}
-
 // FetchJson sends an HTTP GET request to the given URL and decodes the JSON response.
 // It returns an error if the request or decoding process fails.
 func FetchJson(url string, target any) error {
