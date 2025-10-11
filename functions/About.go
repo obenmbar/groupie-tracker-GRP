@@ -20,7 +20,7 @@ func About(w http.ResponseWriter, r *http.Request) {
 	}
 
 	id, err := strconv.Atoi(ID)
-	if err != nil || id < 1 || id > len(Artists) {
+	if err != nil || id < 1 || id > 52 {
 		RenderError(w, "Page not found", http.StatusNotFound)
 		return
 	}
